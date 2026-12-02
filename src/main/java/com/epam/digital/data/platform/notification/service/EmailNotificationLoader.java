@@ -19,7 +19,7 @@ package com.epam.digital.data.platform.notification.service;
 import com.epam.digital.data.platform.notification.client.NotificationTemplateRestClient;
 import com.epam.digital.data.platform.notification.dto.NotificationDto;
 import com.epam.digital.data.platform.notification.exceptions.NotificationBuildingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 import java.io.IOException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
@@ -41,7 +41,7 @@ public class EmailNotificationLoader extends AbstractGenericNotificationLoader {
   private static final String TEMPLATE_CONTENT_FILE_NAME = "notification.ftlh";
   private static final String TEMPLATE_METADATA_FILE_NAME = "notification.yml";
 
-  public EmailNotificationLoader(NotificationTemplateRestClient templateRestClient, ObjectMapper yamlMapper) {
+  public EmailNotificationLoader(NotificationTemplateRestClient templateRestClient, YAMLMapper yamlMapper) {
     super(templateRestClient, yamlMapper);
   }
 

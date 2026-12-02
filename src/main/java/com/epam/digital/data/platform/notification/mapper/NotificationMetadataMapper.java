@@ -15,11 +15,15 @@ public class NotificationMetadataMapper {
   public static SaveNotificationTemplateInputDto toSaveNotificationTemplateInputDto(NotificationYamlObject src) {
     return SaveNotificationTemplateInputDto.builder()
         .title(src.getTitle())
+        .type(src.getType())
         .attributes(toNotificationTemplateAttributeDtos(src.getAttributes()))
         .build();
   }
 
   private static List<NotificationTemplateAttributeDto> toNotificationTemplateAttributeDtos(Map<String, String> attributes) {
+    if (attributes == null) {
+      return List.of();
+    }
     return attributes.entrySet().stream()
         .map(NotificationMetadataMapper::toNotificationTemplateAttributeDto)
         .collect(Collectors.toList());

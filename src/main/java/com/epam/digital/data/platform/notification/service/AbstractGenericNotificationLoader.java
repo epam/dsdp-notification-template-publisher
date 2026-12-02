@@ -20,9 +20,8 @@ import com.epam.digital.data.platform.notification.dto.NotificationDto;
 import com.epam.digital.data.platform.notification.dto.client.SaveNotificationTemplateInputDto;
 import com.epam.digital.data.platform.notification.mapper.NotificationMetadataMapper;
 import com.epam.digital.data.platform.notification.model.NotificationYamlObject;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -33,7 +32,7 @@ import lombok.extern.slf4j.Slf4j;
 public abstract class AbstractGenericNotificationLoader implements NotificationDirectoryLoader {
 
   private final NotificationTemplateRestClient templateRestClient;
-  private final ObjectMapper yamlMapper;
+  private final YAMLMapper yamlMapper;
 
   @SneakyThrows
   @Override
@@ -64,11 +63,10 @@ public abstract class AbstractGenericNotificationLoader implements NotificationD
   public abstract NotificationDto getNotificationDto(File dir) throws IOException;
 
   private NotificationYamlObject getNotificationAttributes(File file) throws IOException {
-    try {
-      return yamlMapper.readValue(file, NotificationYamlObject.class);
-    } catch (FileNotFoundException e) {
-      log.info("Attributes file {} not existing", file.getName(), e);
+    if (!file.exists()) {
+      log.info("Attributes file {} not existing", file.getName());
       return new NotificationYamlObject();
     }
+    return yamlMapper.readValue(file, NotificationYamlObject.class);
   }
 }

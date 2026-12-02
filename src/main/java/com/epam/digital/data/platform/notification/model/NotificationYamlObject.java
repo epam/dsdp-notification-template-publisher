@@ -30,5 +30,7 @@ import java.util.Map;
 @AllArgsConstructor
 public class NotificationYamlObject {
     private String title;
+    private String type;
+    @Builder.Default
     private Map<String, String> attributes = new HashMap<>();
 }

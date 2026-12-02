@@ -24,8 +24,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.ApplicationArguments;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.util.ResourceUtils;
 
 import java.io.FileNotFoundException;
@@ -40,7 +40,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(SpringExtension.class)
+@ExtendWith(MockitoExtension.class)
 class NotificationTemplatePublisherApplicationTests {
 
   @Mock
@@ -135,6 +135,7 @@ class NotificationTemplatePublisherApplicationTests {
   @Test
   void shouldDeleteAllAvailableChannelTemplatesOnCleanup() {
     when(args.containsOption("cleanup")).thenReturn(true);
+    when(args.containsOption("notification_templates")).thenReturn(false);
     UUID emailId = UUID.randomUUID();
     UUID diiaId = UUID.randomUUID();
     UUID inboxId = UUID.randomUUID();
@@ -159,6 +160,7 @@ class NotificationTemplatePublisherApplicationTests {
             appProperties, Map.of("email", emailNotificationLoader), templateRestClient);
 
     when(args.containsOption("cleanup")).thenReturn(true);
+    when(args.containsOption("notification_templates")).thenReturn(false);
     UUID emailId = UUID.randomUUID();
     UUID diiaId = UUID.randomUUID();
     UUID inboxId = UUID.randomUUID();
@@ -189,6 +191,7 @@ class NotificationTemplatePublisherApplicationTests {
   @Test
   void shouldHandleEmptyTemplateListOnCleanup() {
     when(args.containsOption("cleanup")).thenReturn(true);
+    when(args.containsOption("notification_templates")).thenReturn(false);
     when(templateRestClient.getAllTemplates()).thenReturn(List.of());
 
     notificationTemplatePublisherApplication.run(args);
