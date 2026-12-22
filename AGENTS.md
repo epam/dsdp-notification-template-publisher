@@ -35,7 +35,7 @@ java -jar target/notification-template-publisher-2.0.0.jar --cleanup
 
 ## Architecture
 
-Single-module Spring Boot **4.1.x** application (Java **21**), packaged as a runnable jar.
+Single-module Spring Boot **4.1.x** application (Java **25**), packaged as a runnable jar.
 It is a **CLI tool** for publishing notification templates to a notification service (via Feign client).
 The tool reads YAML template definitions from a local directory structure, parses them by channel
 (email, inbox, diia), validates templates, and publishes them via REST API. The application supports
@@ -161,7 +161,7 @@ notifications/
 ## Code Style
 
 ### Language & toolchain
-- Java 21, Spring Boot 4.1.x
+- Java 25, Spring Boot 4.1.x
 - **Lombok is used** — prefer `@RequiredArgsConstructor` and `@Slf4j` over hand-written
   constructors and loggers (this is the opposite of the ddm library starters)
 - Use `var` for local variables where the type is obvious from context
